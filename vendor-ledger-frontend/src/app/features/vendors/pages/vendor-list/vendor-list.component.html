@@ -1,0 +1,51 @@
+
+<div class="vendor-container">
+
+  <div class="vendor-header">
+    <div>
+      <h2>Vendor Management</h2>
+      <p>Manage your suppliers and vendor information.</p>
+    </div>
+
+    <button class="add-button">
+      + Add Vendor
+    </button>
+  </div>
+
+  <div *ngIf="loading">
+    Loading vendors...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!loading && vendors.length === 0">
+    No vendors found. Add your first vendor.
+  </div>
+
+  <table *ngIf="!loading && vendors.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Vendor Name</th>
+        <th>GST Number</th>
+        <th>Phone</th>
+        <th>Place</th>
+        <th>Address</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let vendor of vendors">
+        <td>{{ vendor.vendorId }}</td>
+        <td>{{ vendor.vendorName }}</td>
+        <td>{{ vendor.gstNumber || '-' }}</td>
+        <td>{{ vendor.phone || '-' }}</td>
+        <td>{{ vendor.place || '-' }}</td>
+        <td>{{ vendor.address || '-' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
