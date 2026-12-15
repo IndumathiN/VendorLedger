@@ -1,0 +1,70 @@
+
+<mat-sidenav-container class="layout-container">
+
+  <!-- Sidebar -->
+  <mat-sidenav
+    mode="side"
+    opened
+    class="sidebar">
+
+    <div class="brand">
+      <mat-icon>receipt_long</mat-icon>
+      <span>Vendor Ledger</span>
+    </div>
+
+    <div class="sidebar-subtitle">
+      Purchase Management
+    </div>
+
+    <mat-nav-list>
+
+      <a
+        mat-list-item
+        *ngFor="let item of navigationItems"
+        [routerLink]="item.route"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }">
+
+        <mat-icon matListItemIcon>
+          {{ item.icon }}
+        </mat-icon>
+
+        <span matListItemTitle>
+          {{ item.label }}
+        </span>
+
+      </a>
+
+    </mat-nav-list>
+
+  </mat-sidenav>
+
+  <!-- Main Content -->
+  <mat-sidenav-content>
+
+    <!-- Header -->
+    <mat-toolbar class="top-toolbar">
+
+      <span class="page-title">
+        Vendor Management System
+      </span>
+
+      <span class="spacer"></span>
+
+      <span class="connection-status">
+        <span class="status-dot"></span>
+        Backend Connected
+      </span>
+
+    </mat-toolbar>
+
+    <!-- Page Content -->
+    <main class="page-content">
+
+      <router-outlet></router-outlet>
+
+    </main>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>
