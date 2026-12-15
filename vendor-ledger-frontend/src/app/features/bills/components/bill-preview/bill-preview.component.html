@@ -1,0 +1,55 @@
+<div class="preview-dialog">
+
+  <div class="dialog-header">
+    <div>
+      <h2>Bill Preview</h2>
+      <p>{{ data.filename }}</p>
+    </div>
+
+    <button mat-icon-button (click)="close()" aria-label="Close preview">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="preview-content">
+
+    <div *ngIf="loading" class="message">
+      Loading bill document...
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <ng-container *ngIf="!loading && !errorMessage && fileUrl">
+
+    <!-- PDF Preview -->
+    <iframe
+        *ngIf="fileType === 'application/pdf'"
+        [src]="fileUrl | safeUrl"
+        class="pdf-preview">
+    </iframe>
+
+    <!-- Image Preview -->
+    <img
+        *ngIf="fileType.startsWith('image/')"
+        [src]="fileUrl"
+        alt="Uploaded vendor bill"
+        class="image-preview">
+
+    <!-- Unsupported file -->
+    <div
+        *ngIf="!fileType.startsWith('image/') && fileType !== 'application/pdf'"
+        class="error-message">
+        Unsupported file format: {{ fileType }}
+    </div>
+
+    </ng-container>
+
+  </div>
+
+  <div class="dialog-footer">
+    <button mat-button (click)="close()">Close</button>
+  </div>
+
+</div>

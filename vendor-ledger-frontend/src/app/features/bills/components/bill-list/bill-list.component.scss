@@ -1,0 +1,97 @@
+.page-container {
+  padding: 24px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0 0 6px;
+    color: #172b4d;
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: #64748b;
+  }
+}
+
+.table-container {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.search-field {
+  width: 350px;
+  max-width: 100%;
+  margin-bottom: 12px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+th {
+  color: #475569;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  color: #334155;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.status-badge.uploaded {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-badge.processing {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.needs_review {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.status-badge.verified {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.failed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.message {
+  padding: 20px;
+  color: #64748b;
+}
+
+.error-message {
+  padding: 16px;
+  color: #b91c1c;
+}
