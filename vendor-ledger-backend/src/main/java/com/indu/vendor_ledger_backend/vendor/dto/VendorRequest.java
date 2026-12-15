@@ -27,7 +27,7 @@ public class VendorRequest {
 
     @Size(max = 100)
     private String place;
-
+    
     public String getVendorName() {
         return vendorName;
     }

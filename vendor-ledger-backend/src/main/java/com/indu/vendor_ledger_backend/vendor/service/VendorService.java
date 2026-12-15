@@ -97,7 +97,24 @@ public class VendorService {
 
         return mapToResponse(updatedVendor);
     }
+    
+    public VendorResponse updateVendorStatus(
+            Long vendorId,
+            Boolean active) {
 
+        Vendor vendor = vendorRepository.findById(vendorId)
+            .orElseThrow(() ->
+                new ResourceNotFoundException(
+                    "Vendor not found with ID: " + vendorId
+                )
+            );
+
+        vendor.setActive(active);
+
+        Vendor updatedVendor = vendorRepository.save(vendor);
+
+        return mapToResponse(updatedVendor);
+    }
     // Convert Entity into Response DTO
     private VendorResponse mapToResponse(Vendor vendor) {
 
@@ -108,6 +125,7 @@ public class VendorService {
                 vendor.getPhone(),
                 vendor.getAddress(),
                 vendor.getPlace(),
+                vendor.getActive(),
                 vendor.getCreatedAt(),
                 vendor.getUpdatedAt()
         );

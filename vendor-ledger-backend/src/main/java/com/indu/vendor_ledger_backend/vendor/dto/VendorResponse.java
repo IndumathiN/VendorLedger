@@ -9,6 +9,7 @@ public class VendorResponse {
     private String phone;
     private String address;
     private String place;
+    private Boolean active;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -19,6 +20,7 @@ public class VendorResponse {
             String phone,
             String address,
             String place,
+            Boolean active,
             LocalDateTime createdAt,
             LocalDateTime updatedAt) {
 
@@ -28,6 +30,7 @@ public class VendorResponse {
         this.phone = phone;
         this.address = address;
         this.place = place;
+        this.active = active;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
@@ -55,7 +58,11 @@ public class VendorResponse {
     public String getPlace() {
         return place;
     }
-
+    
+    public Boolean getActive() {
+        return active;
+    }
+    
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }

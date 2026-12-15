@@ -12,6 +12,11 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import jakarta.validation.Valid;
+import com.indu.vendor_ledger_backend.vendor.dto.VendorStatusRequest;
+
 @RestController
 @RequestMapping("/api/vendors")
 @CrossOrigin(origins = "http://localhost:4200")
@@ -61,6 +66,17 @@ public class VendorController {
             @Valid @RequestBody VendorRequest request) {
 
         VendorResponse response = vendorService.updateVendor(id, request);
+
+        return ResponseEntity.ok(response);
+    }
+    
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<VendorResponse> updateVendorStatus(
+            @PathVariable Long id,
+            @Valid @RequestBody VendorStatusRequest request) {
+
+        VendorResponse response =
+            vendorService.updateVendorStatus(id, request.getActive());
 
         return ResponseEntity.ok(response);
     }

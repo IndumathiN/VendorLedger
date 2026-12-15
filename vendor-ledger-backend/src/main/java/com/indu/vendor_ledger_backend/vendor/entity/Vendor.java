@@ -33,7 +33,10 @@ public class Vendor {
 
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
-
+    
+    @Column(nullable = false)
+    private Boolean active = true;
+    
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
@@ -93,6 +96,13 @@ public class Vendor {
 
     public void setPlace(String place) {
         this.place = place;
+    }
+    public Boolean getActive() {
+        return active;
+    }
+
+    public void setActive(Boolean active) {
+        this.active = active;
     }
 
     public LocalDateTime getCreatedAt() {
