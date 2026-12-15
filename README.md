@@ -1,5 +1,9 @@
 Tesseract is the OCR engine. Tess4J will allow our Spring Boot application to communicate with it and extract text from the uploaded bill images.
 
+Install Tesseract in windows:
+1) go this link https://github.com/UB-Mannheim/tesseract/wiki?utm_source=chatgpt.com
+2) download the app and install in this path C:\Program Files\Tesseract-OCR\tesseract.exe 
+
 Steps:
 1. Upload bill
 JPG, PNG or PDF
