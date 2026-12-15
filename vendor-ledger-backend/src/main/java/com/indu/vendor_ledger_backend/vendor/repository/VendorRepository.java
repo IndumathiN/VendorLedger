@@ -16,5 +16,9 @@ public interface VendorRepository
     
     boolean existsByGstNumberAndVendorIdNot(
             String gstNumber, Long vendorId);
+    
+    long countByActiveTrue();
+
+    long countByActiveFalse();
 }
 
