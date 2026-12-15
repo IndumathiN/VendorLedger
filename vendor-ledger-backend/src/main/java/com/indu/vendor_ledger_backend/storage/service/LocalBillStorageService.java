@@ -16,6 +16,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.indu.vendor_ledger_backend.exception.ResourceNotFoundException;
+
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
+
+import java.net.MalformedURLException;
+
+
 @Service
 public class LocalBillStorageService {
 
@@ -138,6 +146,28 @@ public class LocalBillStorageService {
                     "Unable to store bill file",
                     ex
             );
+        }
+    }
+    //to preview the uploaded file in FE
+    public Resource loadFile(String storageKey) {
+
+        try {
+            Path filePath = storageRoot.resolve(storageKey)
+                    .normalize();
+
+            // Prevent access outside the bill-storage folder
+            if (!filePath.startsWith(storageRoot)) {
+                throw new IllegalArgumentException("Invalid file path");
+            }
+
+            if (!Files.exists(filePath) || !Files.isRegularFile(filePath)) {
+                throw new ResourceNotFoundException("Bill file not found");
+            }
+
+            return new UrlResource(filePath.toUri());
+
+        } catch (MalformedURLException ex) {
+            throw new IllegalStateException("Unable to read bill file", ex);
         }
     }
 }

@@ -176,8 +176,14 @@ public class BillService {
 	    // 5. Return response
 	    return mapToResponse(savedBill);
 	}
+	//retrieve the bill entity to get file related info for preview
+	public Bill getBillEntityById(Long billId) {
 
-
+	    return billRepository.findById(billId)
+	            .orElseThrow(() ->
+	                    new ResourceNotFoundException("Bill not found with ID: " + billId)
+	            );
+	}
     private BillResponse mapToResponse(Bill bill) {
 
         BillResponse response = new BillResponse();

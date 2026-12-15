@@ -9,11 +9,17 @@ import org.springframework.web.bind.annotation.*;
 import com.indu.vendor_ledger_backend.bill.dto.BillRequest;
 import com.indu.vendor_ledger_backend.bill.dto.BillResponse;
 import com.indu.vendor_ledger_backend.bill.service.BillService;
+import com.indu.vendor_ledger_backend.storage.service.LocalBillStorageService;
+import com.indu.vendor_ledger_backend.bill.entity.Bill;
 
 import jakarta.validation.Valid;
 
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.http.MediaType;
+
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 
 @RestController
@@ -22,9 +28,12 @@ import org.springframework.http.MediaType;
 public class BillController {
 
     private final BillService billService;
-
-    public BillController(BillService billService) {
+    private final LocalBillStorageService storageService;
+    
+    public BillController(BillService billService,
+    		LocalBillStorageService storageService) {
         this.billService = billService;
+        this.storageService=storageService;
     }
 
     // Create a bill
@@ -63,7 +72,7 @@ public class BillController {
                 billService.getBillsByVendor(vendorId));
     }
     
-
+//file upload
 	@PostMapping(
 	    value = "/upload",
 	    consumes = MediaType.MULTIPART_FORM_DATA_VALUE
@@ -79,6 +88,26 @@ public class BillController {
 	            .status(HttpStatus.CREATED)
 	            .body(response);
 	}
+	//file preview
+	@GetMapping("/{billId}/file")
+	public ResponseEntity<Resource> getBillFile(
+	        @PathVariable Long billId) {
 
+	    Bill bill = billService.getBillEntityById(billId);
+
+	    Resource file = storageService.loadFile(
+	            bill.getStorageObjectKey()
+	    );
+
+	    return ResponseEntity.ok()
+	            .contentType(MediaType.parseMediaType(
+	                    bill.getContentType()
+	            ))
+	            .header(
+	                    HttpHeaders.CONTENT_DISPOSITION,
+	                    "inline; filename=\"" + bill.getOriginalFilename() + "\""
+	            )
+	            .body(file);
+	}
 }
 
