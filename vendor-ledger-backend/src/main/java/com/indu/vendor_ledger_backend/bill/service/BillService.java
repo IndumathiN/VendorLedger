@@ -15,18 +15,25 @@ import com.indu.vendor_ledger_backend.exception.ResourceNotFoundException;
 import com.indu.vendor_ledger_backend.vendor.entity.Vendor;
 import com.indu.vendor_ledger_backend.vendor.repository.VendorRepository;
 
+import org.springframework.web.multipart.MultipartFile;
+
+import com.indu.vendor_ledger_backend.storage.service.LocalBillStorageService;
+
 @Service
 public class BillService {
 
     private final BillRepository billRepository;
     private final VendorRepository vendorRepository;
+    private final LocalBillStorageService storageService;
 
     public BillService(
             BillRepository billRepository,
-            VendorRepository vendorRepository) {
+            VendorRepository vendorRepository,
+            LocalBillStorageService storageService) {
 
         this.billRepository = billRepository;
         this.vendorRepository = vendorRepository;
+        this.storageService=storageService;
     }
 
     @Transactional
@@ -134,6 +141,42 @@ public class BillService {
                 .map(this::mapToResponse)
                 .toList();
     }
+    
+    //Upload bill method
+	@Transactional
+	public BillResponse uploadBill(
+	        Long vendorId,
+	        MultipartFile file) {
+	
+	    // 1. Validate vendor
+	    Vendor vendor = vendorRepository.findById(vendorId)
+	            .orElseThrow(() ->
+	                new ResourceNotFoundException("Vendor not found"));
+	
+	    // 2. Store original file
+	    String storageKey = storageService.storeFile(file);
+	
+	    // 3. Create bill record
+	    Bill bill = new Bill();
+	
+	    bill.setVendor(vendor);
+	    bill.setVendorNameSnapshot(vendor.getVendorName());
+	    bill.setGstNumberSnapshot(vendor.getGstNumber());
+	
+	    bill.setOriginalFilename(file.getOriginalFilename());
+	    bill.setContentType(file.getContentType());
+	    bill.setFileSize(file.getSize());
+	
+	    bill.setStorageObjectKey(storageKey);
+	    bill.setStatus(BillStatus.UPLOADED);
+	
+	    // 4. Save bill record
+	    Bill savedBill = billRepository.save(bill);
+	
+	    // 5. Return response
+	    return mapToResponse(savedBill);
+	}
+
 
     private BillResponse mapToResponse(Bill bill) {
 

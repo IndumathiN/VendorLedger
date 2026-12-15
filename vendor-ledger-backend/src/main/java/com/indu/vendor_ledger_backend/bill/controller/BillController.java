@@ -12,6 +12,10 @@ import com.indu.vendor_ledger_backend.bill.service.BillService;
 
 import jakarta.validation.Valid;
 
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.http.MediaType;
+
 @RestController
 @RequestMapping("/api/bills")
 @CrossOrigin(origins = "http://localhost:4200")
@@ -58,5 +62,23 @@ public class BillController {
         return ResponseEntity.ok(
                 billService.getBillsByVendor(vendorId));
     }
+    
+
+	@PostMapping(
+	    value = "/upload",
+	    consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+	)
+	public ResponseEntity<BillResponse> uploadBill(
+	        @RequestParam("vendorId") Long vendorId,
+	        @RequestParam("file") MultipartFile file) {
+	
+	    BillResponse response =
+	            billService.uploadBill(vendorId, file);
+	
+	    return ResponseEntity
+	            .status(HttpStatus.CREATED)
+	            .body(response);
+	}
+
 }
 
