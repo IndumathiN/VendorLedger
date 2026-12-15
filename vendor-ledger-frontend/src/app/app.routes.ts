@@ -11,5 +11,19 @@ export const routes: Routes = [
     path: '',
     redirectTo: 'vendors',
     pathMatch: 'full'
-  }
+  },
+
+{
+  path: 'vendors/new',
+  loadComponent: () =>
+    import('./features/vendors/components/vendor-form/vendor-form.component')
+      .then(m => m.VendorFormComponent)
+},
+{
+  path: 'vendors/edit/:id',
+  loadComponent: () =>
+    import('./features/vendors/components/vendor-form/vendor-form.component')
+      .then(m => m.VendorFormComponent)
+}
+
 ];

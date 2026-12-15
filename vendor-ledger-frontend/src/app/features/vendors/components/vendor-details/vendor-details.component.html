@@ -1,0 +1,62 @@
+
+<h2 mat-dialog-title>Vendor Details</h2>
+
+<mat-dialog-content>
+
+  <div *ngIf="loading" class="loading">
+    Loading vendor details...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="vendor as v" class="vendor-details">
+
+    <div class="detail-row">
+      <span>Vendor ID</span>
+      <strong>{{ v.vendorId }}</strong>
+    </div>
+
+    <div class="detail-row">
+      <span>Vendor Name</span>
+      <strong>{{ v.vendorName }}</strong>
+    </div>
+
+    <div class="detail-row">
+      <span>GST Number</span>
+      <strong>{{ v.gstNumber || 'Not provided' }}</strong>
+    </div>
+
+    <div class="detail-row">
+      <span>Phone</span>
+      <strong>{{ v.phone || 'Not provided' }}</strong>
+    </div>
+
+    <div class="detail-row">
+      <span>Address</span>
+      <strong>{{ v.address || 'Not provided' }}</strong>
+    </div>
+
+    <div class="detail-row">
+      <span>Place</span>
+      <strong>{{ v.place || 'Not provided' }}</strong>
+    </div>
+
+    <div class="detail-row">
+      <span>Created At</span>
+      <strong>{{ v.createdAt | date:'medium' }}</strong>
+    </div>
+
+    <div class="detail-row">
+      <span>Last Updated</span>
+      <strong>{{ v.updatedAt | date:'medium' }}</strong>
+    </div>
+
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Close</button>
+</mat-dialog-actions>

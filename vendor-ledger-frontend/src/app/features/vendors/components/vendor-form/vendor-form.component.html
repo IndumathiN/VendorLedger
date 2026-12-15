@@ -1,0 +1,98 @@
+
+<div class="form-container">
+
+  <h2><h2>{{ isEditMode ? 'Edit Vendor' : 'Add New Vendor' }}</h2></h2>
+  <p>Enter your supplier information below.</p>
+
+  <form [formGroup]="vendorForm" (ngSubmit)="saveVendor()">
+
+    <div class="form-field">
+      <label>Vendor Name *</label>
+
+      <input
+        type="text"
+        formControlName="vendorName"
+        placeholder="Enter vendor name">
+
+      <small class="error"
+        *ngIf="vendorForm.get('vendorName')?.touched &&
+               vendorForm.get('vendorName')?.hasError('required')">
+        Vendor name is required.
+      </small>
+    </div>
+
+    <div class="form-field">
+      <label>GST Number</label>
+
+      <input
+        type="text"
+        formControlName="gstNumber"
+        placeholder="Enter GSTIN"
+        maxlength="15"
+        style="text-transform: uppercase">
+
+      <small class="error"
+        *ngIf="vendorForm.get('gstNumber')?.touched &&
+               vendorForm.get('gstNumber')?.invalid">
+        Please enter a valid GST number.
+      </small>
+    </div>
+
+    <div class="form-field">
+      <label>Phone Number</label>
+
+      <input
+        type="text"
+        formControlName="phone"
+        placeholder="Enter phone number">
+
+      <small class="error"
+        *ngIf="vendorForm.get('phone')?.touched &&
+               vendorForm.get('phone')?.invalid">
+        Please enter a valid phone number.
+      </small>
+    </div>
+
+    <div class="form-field">
+      <label>Address</label>
+
+      <textarea
+        formControlName="address"
+        placeholder="Enter vendor address">
+      </textarea>
+    </div>
+
+    <div class="form-field">
+      <label>Place</label>
+
+      <input
+        type="text"
+        formControlName="place"
+        placeholder="Enter city or place">
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div class="form-actions">
+
+      <button type="button" (click)="cancel()">
+        Cancel
+      </button>
+
+      <button type="submit" [disabled]="loading">
+         {{
+    loading
+      ? 'Saving...'
+      : isEditMode
+        ? 'Update Vendor'
+        : 'Save Vendor'
+  }}
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

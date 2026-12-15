@@ -7,8 +7,11 @@
       <p>Manage your suppliers and vendor information.</p>
     </div>
 
-    <button class="add-button">
-      + Add Vendor
+    <button mat-raised-button
+            color="primary"
+            routerLink="/vendors/new">
+      <mat-icon>add</mat-icon>
+      Add Vendor
     </button>
   </div>
 
@@ -16,36 +19,92 @@
     Loading vendors...
   </div>
 
-  <div *ngIf="errorMessage" class="error">
+  <div *ngIf="errorMessage">
     {{ errorMessage }}
   </div>
 
   <div *ngIf="!loading && vendors.length === 0">
-    No vendors found. Add your first vendor.
+    No vendors found.
   </div>
+  <mat-form-field appearance="outline" class="search-field">
+  <mat-label>Search vendors</mat-label>
 
-  <table *ngIf="!loading && vendors.length > 0">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Vendor Name</th>
-        <th>GST Number</th>
-        <th>Phone</th>
-        <th>Place</th>
-        <th>Address</th>
-      </tr>
-    </thead>
+  <input
+    matInput
+    placeholder="Search by name, GST or place"
+    (keyup)="applyFilter($event)">
 
-    <tbody>
-      <tr *ngFor="let vendor of vendors">
-        <td>{{ vendor.vendorId }}</td>
-        <td>{{ vendor.vendorName }}</td>
-        <td>{{ vendor.gstNumber || '-' }}</td>
-        <td>{{ vendor.phone || '-' }}</td>
-        <td>{{ vendor.place || '-' }}</td>
-        <td>{{ vendor.address || '-' }}</td>
-      </tr>
-    </tbody>
+  <mat-icon matPrefix>search</mat-icon>
+</mat-form-field>
+  <table mat-table
+       [dataSource]="dataSource"
+       matSort
+       class="mat-elevation-z2">
+
+    <ng-container matColumnDef="vendorId">
+      <th mat-header-cell *matHeaderCellDef>ID</th>
+      <td mat-cell *matCellDef="let vendor">
+        {{ vendor.vendorId }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="vendorName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Vendor Name</th>
+      <td mat-cell *matCellDef="let vendor">
+        {{ vendor.vendorName }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="gstNumber">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>GST Number</th>
+      <td mat-cell *matCellDef="let vendor">
+        {{ vendor.gstNumber || '-' }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="phone">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Phone</th>
+      <td mat-cell *matCellDef="let vendor">
+        {{ vendor.phone || '-' }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="place">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Place</th>
+      <td mat-cell *matCellDef="let vendor">
+        {{ vendor.place || '-' }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let vendor">
+        <button
+          mat-icon-button
+          color="primary"
+          [routerLink]="['/vendors/edit', vendor.vendorId]"
+          aria-label="Edit vendor">
+          <mat-icon>edit</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          color="accent"
+          (click)="viewVendor(vendor.vendorId)"
+          aria-label="View vendor">
+          <mat-icon>visibility</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
   </table>
-
+  <mat-paginator
+  [pageSize]="10"
+  [pageSizeOptions]="[5, 10, 25, 50]"
+  showFirstLastButtons>
+</mat-paginator>
 </div>
