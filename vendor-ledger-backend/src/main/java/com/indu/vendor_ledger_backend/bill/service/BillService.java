@@ -102,6 +102,38 @@ public class BillService {
         // 8. Return response DTO
         return mapToResponse(savedBill);
     }
+    
+    @Transactional(readOnly = true)
+    public List<BillResponse> getAllBills() {
+
+        return billRepository.findAll()
+                .stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public BillResponse getBillById(Long billId) {
+
+        Bill bill = billRepository.findById(billId)
+                .orElseThrow(() ->
+                    new ResourceNotFoundException("Bill not found"));
+
+        return mapToResponse(bill);
+    }
+
+    @Transactional(readOnly = true)
+    public List<BillResponse> getBillsByVendor(Long vendorId) {
+
+        if (!vendorRepository.existsById(vendorId)) {
+            throw new ResourceNotFoundException("Vendor not found");
+        }
+
+        return billRepository.findByVendorVendorId(vendorId)
+                .stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
 
     private BillResponse mapToResponse(Bill bill) {
 
