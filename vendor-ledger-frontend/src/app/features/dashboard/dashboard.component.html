@@ -6,37 +6,56 @@
     <p>Overview of your vendor and purchase activities.</p>
   </div>
 
-  <div class="summary-grid">
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Loading dashboard information...
+  </div>
 
-    <mat-card class="summary-card">
-      <mat-icon>people</mat-icon>
-      <h3>Total Vendors</h3>
-      <h2>--</h2>
-    </mat-card>
+  <!-- Error -->
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
 
-    <mat-card class="summary-card">
-      <mat-icon>receipt_long</mat-icon>
-      <h3>Total Bills</h3>
-      <h2>--</h2>
-    </mat-card>
+    <button mat-button color="primary" (click)="loadDashboard()">
+      Retry
+    </button>
+  </div>
 
-    <mat-card class="summary-card">
-      <mat-icon>currency_rupee</mat-icon>
-      <h3>Monthly Purchases</h3>
-      <h2>₹ --</h2>
-    </mat-card>
+  <!-- Dashboard Summary -->
+  <div *ngIf="summary as data">
 
-    <mat-card class="summary-card">
-      <mat-icon>pending_actions</mat-icon>
-      <h3>Pending Reviews</h3>
-      <h2>--</h2>
-    </mat-card>
+    <div class="summary-grid">
+
+      <mat-card class="summary-card">
+        <mat-icon>people</mat-icon>
+        <h3>Total Vendors</h3>
+        <h2>{{ data.totalVendors }}</h2>
+      </mat-card>
+
+      <mat-card class="summary-card">
+        <mat-icon>check_circle</mat-icon>
+        <h3>Active Vendors</h3>
+        <h2>{{ data.activeVendors }}</h2>
+      </mat-card>
+
+      <mat-card class="summary-card">
+        <mat-icon>block</mat-icon>
+        <h3>Inactive Vendors</h3>
+        <h2>{{ data.inactiveVendors }}</h2>
+      </mat-card>
+
+      <mat-card class="summary-card upcoming-card">
+        <mat-icon>receipt_long</mat-icon>
+        <h3>Total Bills</h3>
+        <h2>Coming Soon</h2>
+      </mat-card>
+
+    </div>
 
   </div>
 
   <mat-card class="activity-card">
     <h3>Recent Activity</h3>
-    <p>Your recent bills and vendor activities will appear here.</p>
+    <p>Recent bills and purchase activities will appear here after Bill Management is implemented.</p>
   </mat-card>
 
 </div>

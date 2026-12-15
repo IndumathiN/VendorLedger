@@ -84,3 +84,23 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+.loading {
+  padding: 25px;
+  color: #475569;
+  font-size: 15px;
+}
+
+.error {
+  padding: 20px;
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.upcoming-card {
+  opacity: 0.75;
+}
+
