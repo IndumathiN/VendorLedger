@@ -42,7 +42,14 @@
       <span>Place</span>
       <strong>{{ v.place || 'Not provided' }}</strong>
     </div>
+    
+    <div class="detail-row">
+        <span>Status</span>
 
+        <strong>
+            {{ v.active ? 'Active' : 'Inactive' }}
+        </strong>
+    </div>
     <div class="detail-row">
       <span>Created At</span>
       <strong>{{ v.createdAt | date:'medium' }}</strong>

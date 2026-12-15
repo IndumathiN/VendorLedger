@@ -9,6 +9,7 @@ import { RouterLink } from '@angular/router';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatPaginatorModule } from '@angular/material/paginator';
@@ -33,7 +34,8 @@ import { VendorDetailsComponent } from
   MatFormFieldModule,
   MatPaginatorModule,
   MatSortModule,
-  MatDialogModule],
+  MatDialogModule,
+  MatTooltipModule],
   templateUrl: './vendor-list.component.html',
   styleUrl: './vendor-list.component.scss'
 })
@@ -48,6 +50,7 @@ export class VendorListComponent implements OnInit,AfterViewInit  {
   'gstNumber',
   'phone',
   'place',
+  'status',
   'actions'
 ];
 dataSource = new MatTableDataSource<Vendor>([]);
@@ -121,6 +124,44 @@ viewVendor(vendorId: number): void {
     width: '550px',
     maxWidth: '95vw',
     data: { vendorId }
+  });
+}
+
+toggleVendorStatus(vendor: Vendor): void {
+
+  const action = vendor.active ? 'deactivate' : 'activate';
+
+  const confirmed = window.confirm(
+    `Are you sure you want to ${action} ${vendor.vendorName}?`
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  this.vendorService.updateVendorStatus(
+    vendor.vendorId,
+    !vendor.active
+  ).subscribe({
+    next: (updatedVendor) => {
+
+      const index = this.vendors.findIndex(
+        v => v.vendorId === updatedVendor.vendorId
+      );
+
+      if (index !== -1) {
+        this.vendors[index] = updatedVendor;
+      }
+
+      this.dataSource.data = [...this.vendors];
+
+      this.cdr.markForCheck();
+    },
+
+    error: (error) => {
+      console.error('Unable to update vendor status:', error);
+      alert('Unable to update vendor status. Please try again.');
+    }
   });
 }
 }

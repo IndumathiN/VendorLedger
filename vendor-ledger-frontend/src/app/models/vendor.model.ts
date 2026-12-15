@@ -8,4 +8,5 @@ export interface Vendor {
   place: string | null;
   createdAt: string;
   updatedAt: string;
+  active: boolean;
 }

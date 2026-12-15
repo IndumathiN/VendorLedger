@@ -44,6 +44,24 @@ table {
 mat-paginator {
   border-top: 1px solid #eee;
 }
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.active {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-badge.inactive {
+  background-color: #ffebee;
+  color: #c62828;
+}
 @media (max-width: 768px) {
   .vendor-container {
     padding: 12px;

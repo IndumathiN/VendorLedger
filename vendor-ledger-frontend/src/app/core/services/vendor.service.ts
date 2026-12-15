@@ -36,4 +36,11 @@ export class VendorService {
       request
     );
   }
+
+  updateVendorStatus(id: number, active: boolean): Observable<Vendor> {
+  return this.http.patch<Vendor>(
+    `${this.apiUrl}/${id}/status`,
+    { active }
+  );
+}
 }
