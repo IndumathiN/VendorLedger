@@ -31,6 +31,7 @@ public class OcrService {
         tesseract.setVariable(
             "preserve_interword_spaces", "1"
         );
+        tesseract.setVariable("user_defined_dpi", "300");
 
         return tesseract;
     }
