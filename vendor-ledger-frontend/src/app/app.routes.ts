@@ -41,6 +41,12 @@ export const routes: Routes = [
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full'
+      },
+      {
+        path: 'bills',
+        loadComponent: () =>
+          import('./features/bills/components/bill-list/bill-list.component')
+            .then(m => m.BillListComponent)
       }
 
     ]

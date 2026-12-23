@@ -81,7 +81,26 @@ public class GlobalExceptionHandler {
                 request
         );
     }
+    
+    @ExceptionHandler(DuplicateBillException.class)
+    public ResponseEntity<ApiError> handleDuplicateBill(
+            DuplicateBillException ex,
+            HttpServletRequest request) {
 
+        ApiError error = new ApiError(
+            LocalDateTime.now(),
+            HttpStatus.CONFLICT.value(),
+            "Conflict",
+            ex.getMessage(),
+            request.getRequestURI(),
+            null
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(error);
+    }
+    
     private ResponseEntity<ApiError> buildError(
             HttpStatus status,
             String message,
