@@ -1,2 +1,5 @@
 # Uploaded vendor bills - never commit
 /bill-storage/
+/bill-storage/
+/invoices/
+/ocr-servicePaddle/
